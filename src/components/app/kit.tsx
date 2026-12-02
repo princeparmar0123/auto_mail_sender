@@ -332,10 +332,11 @@ export function timeAgo(iso: string | null | undefined) {
 }
 
 /** Route error screen. Explains the most likely cause (database not updated yet). */
-export function RouteError({ error }: { error: Error }) {
+export function RouteError({ error }: { error: unknown }) {
+  const message = error instanceof Error ? error.message : String(error);
   const missing =
     /smtp_accounts|suppressions|custom_fields|smtp_account|schema cache|column .* does not exist/i.test(
-      error.message,
+      message,
     );
   return (
     <Page size="md">
@@ -352,7 +353,7 @@ export function RouteError({ error }: { error: Error }) {
             in the Supabase SQL editor, then reload this page.
           </>
         ) : (
-          error.message
+          message
         )}
       </Callout>
     </Page>
