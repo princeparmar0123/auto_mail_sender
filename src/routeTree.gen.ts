@@ -14,13 +14,15 @@ import { Route as LoginRouteImport } from './routes/login'
 import { Route as AuthenticatedRouteImport } from './routes/_authenticated'
 import { Route as IndexRouteImport } from './routes/index'
 import { Route as AuthenticatedTemplatesRouteImport } from './routes/_authenticated.templates'
-import { Route as AuthenticatedSettingsRouteImport } from './routes/_authenticated.settings'
-import { Route as AuthenticatedResumesRouteImport } from './routes/_authenticated.resumes'
-import { Route as AuthenticatedManualSendRouteImport } from './routes/_authenticated.manual-send'
+import { Route as AuthenticatedSendersRouteImport } from './routes/_authenticated.senders'
 import { Route as AuthenticatedLogsRouteImport } from './routes/_authenticated.logs'
+import { Route as AuthenticatedDeliverabilityRouteImport } from './routes/_authenticated.deliverability'
 import { Route as AuthenticatedDashboardRouteImport } from './routes/_authenticated.dashboard'
 import { Route as AuthenticatedCampaignsRouteImport } from './routes/_authenticated.campaigns'
+import { Route as AuthenticatedBlocklistRouteImport } from './routes/_authenticated.blocklist'
+import { Route as AuthenticatedAttachmentsRouteImport } from './routes/_authenticated.attachments'
 import { Route as AuthenticatedCampaignsIndexRouteImport } from './routes/_authenticated.campaigns.index'
+import { Route as ApiCronSendRouteImport } from './routes/api.cron.send'
 import { Route as AuthenticatedCampaignsNewRouteImport } from './routes/_authenticated.campaigns.new'
 import { Route as AuthenticatedCampaignsIdRouteImport } from './routes/_authenticated.campaigns.$id'
 
@@ -48,19 +50,9 @@ const AuthenticatedTemplatesRoute = AuthenticatedTemplatesRouteImport.update({
   path: '/templates',
   getParentRoute: () => AuthenticatedRoute,
 } as any)
-const AuthenticatedSettingsRoute = AuthenticatedSettingsRouteImport.update({
-  id: '/settings',
-  path: '/settings',
-  getParentRoute: () => AuthenticatedRoute,
-} as any)
-const AuthenticatedResumesRoute = AuthenticatedResumesRouteImport.update({
-  id: '/resumes',
-  path: '/resumes',
-  getParentRoute: () => AuthenticatedRoute,
-} as any)
-const AuthenticatedManualSendRoute = AuthenticatedManualSendRouteImport.update({
-  id: '/manual-send',
-  path: '/manual-send',
+const AuthenticatedSendersRoute = AuthenticatedSendersRouteImport.update({
+  id: '/senders',
+  path: '/senders',
   getParentRoute: () => AuthenticatedRoute,
 } as any)
 const AuthenticatedLogsRoute = AuthenticatedLogsRouteImport.update({
@@ -68,6 +60,12 @@ const AuthenticatedLogsRoute = AuthenticatedLogsRouteImport.update({
   path: '/logs',
   getParentRoute: () => AuthenticatedRoute,
 } as any)
+const AuthenticatedDeliverabilityRoute =
+  AuthenticatedDeliverabilityRouteImport.update({
+    id: '/deliverability',
+    path: '/deliverability',
+    getParentRoute: () => AuthenticatedRoute,
+  } as any)
 const AuthenticatedDashboardRoute = AuthenticatedDashboardRouteImport.update({
   id: '/dashboard',
   path: '/dashboard',
@@ -78,12 +76,28 @@ const AuthenticatedCampaignsRoute = AuthenticatedCampaignsRouteImport.update({
   path: '/campaigns',
   getParentRoute: () => AuthenticatedRoute,
 } as any)
+const AuthenticatedBlocklistRoute = AuthenticatedBlocklistRouteImport.update({
+  id: '/blocklist',
+  path: '/blocklist',
+  getParentRoute: () => AuthenticatedRoute,
+} as any)
+const AuthenticatedAttachmentsRoute =
+  AuthenticatedAttachmentsRouteImport.update({
+    id: '/attachments',
+    path: '/attachments',
+    getParentRoute: () => AuthenticatedRoute,
+  } as any)
 const AuthenticatedCampaignsIndexRoute =
   AuthenticatedCampaignsIndexRouteImport.update({
     id: '/',
     path: '/',
     getParentRoute: () => AuthenticatedCampaignsRoute,
   } as any)
+const ApiCronSendRoute = ApiCronSendRouteImport.update({
+  id: '/api/cron/send',
+  path: '/api/cron/send',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const AuthenticatedCampaignsNewRoute =
   AuthenticatedCampaignsNewRouteImport.update({
     id: '/new',
@@ -101,29 +115,33 @@ export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
   '/login': typeof LoginRoute
   '/signup': typeof SignupRoute
+  '/attachments': typeof AuthenticatedAttachmentsRoute
+  '/blocklist': typeof AuthenticatedBlocklistRoute
   '/campaigns': typeof AuthenticatedCampaignsRouteWithChildren
   '/dashboard': typeof AuthenticatedDashboardRoute
+  '/deliverability': typeof AuthenticatedDeliverabilityRoute
   '/logs': typeof AuthenticatedLogsRoute
-  '/manual-send': typeof AuthenticatedManualSendRoute
-  '/resumes': typeof AuthenticatedResumesRoute
-  '/settings': typeof AuthenticatedSettingsRoute
+  '/senders': typeof AuthenticatedSendersRoute
   '/templates': typeof AuthenticatedTemplatesRoute
   '/campaigns/$id': typeof AuthenticatedCampaignsIdRoute
   '/campaigns/new': typeof AuthenticatedCampaignsNewRoute
+  '/api/cron/send': typeof ApiCronSendRoute
   '/campaigns/': typeof AuthenticatedCampaignsIndexRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
   '/login': typeof LoginRoute
   '/signup': typeof SignupRoute
+  '/attachments': typeof AuthenticatedAttachmentsRoute
+  '/blocklist': typeof AuthenticatedBlocklistRoute
   '/dashboard': typeof AuthenticatedDashboardRoute
+  '/deliverability': typeof AuthenticatedDeliverabilityRoute
   '/logs': typeof AuthenticatedLogsRoute
-  '/manual-send': typeof AuthenticatedManualSendRoute
-  '/resumes': typeof AuthenticatedResumesRoute
-  '/settings': typeof AuthenticatedSettingsRoute
+  '/senders': typeof AuthenticatedSendersRoute
   '/templates': typeof AuthenticatedTemplatesRoute
   '/campaigns/$id': typeof AuthenticatedCampaignsIdRoute
   '/campaigns/new': typeof AuthenticatedCampaignsNewRoute
+  '/api/cron/send': typeof ApiCronSendRoute
   '/campaigns': typeof AuthenticatedCampaignsIndexRoute
 }
 export interface FileRoutesById {
@@ -132,15 +150,17 @@ export interface FileRoutesById {
   '/_authenticated': typeof AuthenticatedRouteWithChildren
   '/login': typeof LoginRoute
   '/signup': typeof SignupRoute
+  '/_authenticated/attachments': typeof AuthenticatedAttachmentsRoute
+  '/_authenticated/blocklist': typeof AuthenticatedBlocklistRoute
   '/_authenticated/campaigns': typeof AuthenticatedCampaignsRouteWithChildren
   '/_authenticated/dashboard': typeof AuthenticatedDashboardRoute
+  '/_authenticated/deliverability': typeof AuthenticatedDeliverabilityRoute
   '/_authenticated/logs': typeof AuthenticatedLogsRoute
-  '/_authenticated/manual-send': typeof AuthenticatedManualSendRoute
-  '/_authenticated/resumes': typeof AuthenticatedResumesRoute
-  '/_authenticated/settings': typeof AuthenticatedSettingsRoute
+  '/_authenticated/senders': typeof AuthenticatedSendersRoute
   '/_authenticated/templates': typeof AuthenticatedTemplatesRoute
   '/_authenticated/campaigns/$id': typeof AuthenticatedCampaignsIdRoute
   '/_authenticated/campaigns/new': typeof AuthenticatedCampaignsNewRoute
+  '/api/cron/send': typeof ApiCronSendRoute
   '/_authenticated/campaigns/': typeof AuthenticatedCampaignsIndexRoute
 }
 export interface FileRouteTypes {
@@ -149,29 +169,33 @@ export interface FileRouteTypes {
     | '/'
     | '/login'
     | '/signup'
+    | '/attachments'
+    | '/blocklist'
     | '/campaigns'
     | '/dashboard'
+    | '/deliverability'
     | '/logs'
-    | '/manual-send'
-    | '/resumes'
-    | '/settings'
+    | '/senders'
     | '/templates'
     | '/campaigns/$id'
     | '/campaigns/new'
+    | '/api/cron/send'
     | '/campaigns/'
   fileRoutesByTo: FileRoutesByTo
   to:
     | '/'
     | '/login'
     | '/signup'
+    | '/attachments'
+    | '/blocklist'
     | '/dashboard'
+    | '/deliverability'
     | '/logs'
-    | '/manual-send'
-    | '/resumes'
-    | '/settings'
+    | '/senders'
     | '/templates'
     | '/campaigns/$id'
     | '/campaigns/new'
+    | '/api/cron/send'
     | '/campaigns'
   id:
     | '__root__'
@@ -179,15 +203,17 @@ export interface FileRouteTypes {
     | '/_authenticated'
     | '/login'
     | '/signup'
+    | '/_authenticated/attachments'
+    | '/_authenticated/blocklist'
     | '/_authenticated/campaigns'
     | '/_authenticated/dashboard'
+    | '/_authenticated/deliverability'
     | '/_authenticated/logs'
-    | '/_authenticated/manual-send'
-    | '/_authenticated/resumes'
-    | '/_authenticated/settings'
+    | '/_authenticated/senders'
     | '/_authenticated/templates'
     | '/_authenticated/campaigns/$id'
     | '/_authenticated/campaigns/new'
+    | '/api/cron/send'
     | '/_authenticated/campaigns/'
   fileRoutesById: FileRoutesById
 }
@@ -196,6 +222,7 @@ export interface RootRouteChildren {
   AuthenticatedRoute: typeof AuthenticatedRouteWithChildren
   LoginRoute: typeof LoginRoute
   SignupRoute: typeof SignupRoute
+  ApiCronSendRoute: typeof ApiCronSendRoute
 }
 
 declare module '@tanstack/react-router' {
@@ -235,25 +262,11 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof AuthenticatedTemplatesRouteImport
       parentRoute: typeof AuthenticatedRoute
     }
-    '/_authenticated/settings': {
-      id: '/_authenticated/settings'
-      path: '/settings'
-      fullPath: '/settings'
-      preLoaderRoute: typeof AuthenticatedSettingsRouteImport
-      parentRoute: typeof AuthenticatedRoute
-    }
-    '/_authenticated/resumes': {
-      id: '/_authenticated/resumes'
-      path: '/resumes'
-      fullPath: '/resumes'
-      preLoaderRoute: typeof AuthenticatedResumesRouteImport
-      parentRoute: typeof AuthenticatedRoute
-    }
-    '/_authenticated/manual-send': {
-      id: '/_authenticated/manual-send'
-      path: '/manual-send'
-      fullPath: '/manual-send'
-      preLoaderRoute: typeof AuthenticatedManualSendRouteImport
+    '/_authenticated/senders': {
+      id: '/_authenticated/senders'
+      path: '/senders'
+      fullPath: '/senders'
+      preLoaderRoute: typeof AuthenticatedSendersRouteImport
       parentRoute: typeof AuthenticatedRoute
     }
     '/_authenticated/logs': {
@@ -261,6 +274,13 @@ declare module '@tanstack/react-router' {
       path: '/logs'
       fullPath: '/logs'
       preLoaderRoute: typeof AuthenticatedLogsRouteImport
+      parentRoute: typeof AuthenticatedRoute
+    }
+    '/_authenticated/deliverability': {
+      id: '/_authenticated/deliverability'
+      path: '/deliverability'
+      fullPath: '/deliverability'
+      preLoaderRoute: typeof AuthenticatedDeliverabilityRouteImport
       parentRoute: typeof AuthenticatedRoute
     }
     '/_authenticated/dashboard': {
@@ -277,12 +297,33 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof AuthenticatedCampaignsRouteImport
       parentRoute: typeof AuthenticatedRoute
     }
+    '/_authenticated/blocklist': {
+      id: '/_authenticated/blocklist'
+      path: '/blocklist'
+      fullPath: '/blocklist'
+      preLoaderRoute: typeof AuthenticatedBlocklistRouteImport
+      parentRoute: typeof AuthenticatedRoute
+    }
+    '/_authenticated/attachments': {
+      id: '/_authenticated/attachments'
+      path: '/attachments'
+      fullPath: '/attachments'
+      preLoaderRoute: typeof AuthenticatedAttachmentsRouteImport
+      parentRoute: typeof AuthenticatedRoute
+    }
     '/_authenticated/campaigns/': {
       id: '/_authenticated/campaigns/'
       path: '/'
       fullPath: '/campaigns/'
       preLoaderRoute: typeof AuthenticatedCampaignsIndexRouteImport
       parentRoute: typeof AuthenticatedCampaignsRoute
+    }
+    '/api/cron/send': {
+      id: '/api/cron/send'
+      path: '/api/cron/send'
+      fullPath: '/api/cron/send'
+      preLoaderRoute: typeof ApiCronSendRouteImport
+      parentRoute: typeof rootRouteImport
     }
     '/_authenticated/campaigns/new': {
       id: '/_authenticated/campaigns/new'
@@ -320,22 +361,24 @@ const AuthenticatedCampaignsRouteWithChildren =
   )
 
 interface AuthenticatedRouteChildren {
+  AuthenticatedAttachmentsRoute: typeof AuthenticatedAttachmentsRoute
+  AuthenticatedBlocklistRoute: typeof AuthenticatedBlocklistRoute
   AuthenticatedCampaignsRoute: typeof AuthenticatedCampaignsRouteWithChildren
   AuthenticatedDashboardRoute: typeof AuthenticatedDashboardRoute
+  AuthenticatedDeliverabilityRoute: typeof AuthenticatedDeliverabilityRoute
   AuthenticatedLogsRoute: typeof AuthenticatedLogsRoute
-  AuthenticatedManualSendRoute: typeof AuthenticatedManualSendRoute
-  AuthenticatedResumesRoute: typeof AuthenticatedResumesRoute
-  AuthenticatedSettingsRoute: typeof AuthenticatedSettingsRoute
+  AuthenticatedSendersRoute: typeof AuthenticatedSendersRoute
   AuthenticatedTemplatesRoute: typeof AuthenticatedTemplatesRoute
 }
 
 const AuthenticatedRouteChildren: AuthenticatedRouteChildren = {
+  AuthenticatedAttachmentsRoute: AuthenticatedAttachmentsRoute,
+  AuthenticatedBlocklistRoute: AuthenticatedBlocklistRoute,
   AuthenticatedCampaignsRoute: AuthenticatedCampaignsRouteWithChildren,
   AuthenticatedDashboardRoute: AuthenticatedDashboardRoute,
+  AuthenticatedDeliverabilityRoute: AuthenticatedDeliverabilityRoute,
   AuthenticatedLogsRoute: AuthenticatedLogsRoute,
-  AuthenticatedManualSendRoute: AuthenticatedManualSendRoute,
-  AuthenticatedResumesRoute: AuthenticatedResumesRoute,
-  AuthenticatedSettingsRoute: AuthenticatedSettingsRoute,
+  AuthenticatedSendersRoute: AuthenticatedSendersRoute,
   AuthenticatedTemplatesRoute: AuthenticatedTemplatesRoute,
 }
 
@@ -348,6 +391,7 @@ const rootRouteChildren: RootRouteChildren = {
   AuthenticatedRoute: AuthenticatedRouteWithChildren,
   LoginRoute: LoginRoute,
   SignupRoute: SignupRoute,
+  ApiCronSendRoute: ApiCronSendRoute,
 }
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)

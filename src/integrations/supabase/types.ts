@@ -16,6 +16,8 @@ export type Database = {
     Tables: {
       campaign_recipients: {
         Row: {
+          custom_fields: Json
+          smtp_account_id: string | null
           campaign_id: string
           company_name: string | null
           created_at: string
@@ -31,6 +33,8 @@ export type Database = {
           user_id: string
         }
         Insert: {
+          custom_fields?: Json
+          smtp_account_id?: string | null
           campaign_id: string
           company_name?: string | null
           created_at?: string
@@ -46,6 +50,8 @@ export type Database = {
           user_id: string
         }
         Update: {
+          custom_fields?: Json
+          smtp_account_id?: string | null
           campaign_id?: string
           company_name?: string | null
           created_at?: string
@@ -72,6 +78,11 @@ export type Database = {
       }
       campaigns: {
         Row: {
+          next_send_at: string | null
+          locked_until: string | null
+          smtp_account_ids: string[] | null
+          subject: string | null
+          body: string | null
           completed_at: string | null
           cover_letter_id: string | null
           created_at: string
@@ -90,6 +101,11 @@ export type Database = {
           user_id: string
         }
         Insert: {
+          next_send_at?: string | null
+          locked_until?: string | null
+          smtp_account_ids?: string[] | null
+          subject?: string | null
+          body?: string | null
           completed_at?: string | null
           cover_letter_id?: string | null
           created_at?: string
@@ -108,6 +124,11 @@ export type Database = {
           user_id: string
         }
         Update: {
+          next_send_at?: string | null
+          locked_until?: string | null
+          smtp_account_ids?: string[] | null
+          subject?: string | null
+          body?: string | null
           completed_at?: string | null
           cover_letter_id?: string | null
           created_at?: string
@@ -151,6 +172,9 @@ export type Database = {
       }
       email_logs: {
         Row: {
+          smtp_account_id: string | null
+          from_email: string | null
+          subject: string | null
           campaign_id: string | null
           company_name: string | null
           created_at: string
@@ -161,6 +185,9 @@ export type Database = {
           user_id: string
         }
         Insert: {
+          smtp_account_id?: string | null
+          from_email?: string | null
+          subject?: string | null
           campaign_id?: string | null
           company_name?: string | null
           created_at?: string
@@ -171,6 +198,9 @@ export type Database = {
           user_id: string
         }
         Update: {
+          smtp_account_id?: string | null
+          from_email?: string | null
+          subject?: string | null
           campaign_id?: string | null
           company_name?: string | null
           created_at?: string
@@ -304,6 +334,87 @@ export type Database = {
           smtp_username?: string | null
           updated_at?: string
           user_id?: string
+        }
+        Relationships: []
+      }
+      smtp_accounts: {
+        Row: {
+          id: string
+          user_id: string
+          label: string | null
+          sender_name: string | null
+          from_email: string
+          reply_to: string | null
+          smtp_host: string
+          smtp_port: number
+          smtp_username: string
+          smtp_password: string
+          daily_limit: number
+          is_active: boolean
+          last_tested_at: string | null
+          last_error: string | null
+          created_at: string
+          updated_at: string
+        }
+        Insert: {
+          id?: string
+          user_id: string
+          label?: string | null
+          sender_name?: string | null
+          from_email: string
+          reply_to?: string | null
+          smtp_host: string
+          smtp_port?: number
+          smtp_username: string
+          smtp_password: string
+          daily_limit?: number
+          is_active?: boolean
+          last_tested_at?: string | null
+          last_error?: string | null
+          created_at?: string
+          updated_at?: string
+        }
+        Update: {
+          id?: string
+          user_id?: string
+          label?: string | null
+          sender_name?: string | null
+          from_email?: string
+          reply_to?: string | null
+          smtp_host?: string
+          smtp_port?: number
+          smtp_username?: string
+          smtp_password?: string
+          daily_limit?: number
+          is_active?: boolean
+          last_tested_at?: string | null
+          last_error?: string | null
+          created_at?: string
+          updated_at?: string
+        }
+        Relationships: []
+      }
+      suppressions: {
+        Row: {
+          id: string
+          user_id: string
+          email: string
+          reason: string
+          created_at: string
+        }
+        Insert: {
+          id?: string
+          user_id: string
+          email: string
+          reason?: string
+          created_at?: string
+        }
+        Update: {
+          id?: string
+          user_id?: string
+          email?: string
+          reason?: string
+          created_at?: string
         }
         Relationships: []
       }
